@@ -15,5 +15,22 @@
 <button id="check" class="primary">Press through ring</button><p id="result" role="status"></p>
 </section></div>
 <div class="work bottom"><section class="bay"><h2>Actual movement</h2><div class="scroll"><table><thead><tr><th>Step</th><th>Move</th><th>Anchor</th><th>Contact</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<section class="paper"><h2>Signed parts</h2><label>Receipt <select id="archive"></select></label><div class="buttons"><button id="png">Profile PNG</button><button id="csv">Movement ledger</button><button id="receipt">Receipt JSON</button></div></section></div>
+<section class="paper"><h2>Signed parts</h2><label>Receipt <select id="archive"></select></label><div class="buttons"><button id="png">Profile PNG</button><button id="csv">Movement ledger</button><button id="receipt">Receipt JSON</button><button id="workorder">Replayable work order</button></div></section></div>
+<section class="paper gauntlet"><h2>Tandem ring hand-off bench</h2>
+<p class="hint">Clamp seats are 0 or 1 only. Once clamped at one seat the original part cannot be re-seated or rotated until the whole gauntlet is threaded. A plate may be an entry/exit ring or one physically withdrawn position.</p>
+<div id="slots" class="slots"></div>
+<div class="buttons"><button id="assemble">Assemble bench</button><output id="bench-state"></output></div>
+<div class="survey"><h3>Per-plate seat survey (candidate only — not a pass)</h3><div id="survey"></div><p id="common-seats"></p></div>
+<div class="clamp"><label>Clamped keyed seat <select id="clamp-seat"><option value="0">0</option><option value="1">1</option></select></label>
+<button id="thread" class="primary">Clamp and thread whole gauntlet</button></div>
+<p id="gauntlet-result" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Trial</th><th>Seat</th><th>Outcome</th><th>Threaded</th><th>Jam ridge / plate / seat</th></tr></thead><tbody id="run-ledger"></tbody></table></div>
+</section>
+<section class="paper gauntlet"><h2>Shift permit — top table vs bottom press</h2>
+<div id="eligibility"></div>
+<div class="buttons"><button id="permit-top">Hand to top reforming table</button><button id="permit-bottom">Hand to bottom press</button></div>
+<p id="permit-text" role="status"></p>
+<div class="buttons"><label class="file">Save checkpoint <input id="checkpoint-file" type="file" hidden><input id="checkpoint-label" placeholder="checkpoint label (optional)"></label><button id="checkpoint">Store open checkpoint</button></div>
+<div id="checkpoints" class="checkpoints"></div>
+</section>
 </main></body></html>
