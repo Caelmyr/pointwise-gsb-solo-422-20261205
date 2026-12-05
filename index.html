@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mold Draw</title><link rel="stylesheet" href="style.css"><script type="module" src="src/ui.mjs"></script></head>
+<body><main>
+<header><h1>Mold Draw</h1><div class="buttons"><button id="save">Save shift</button><label class="file" for="open">Open shift<input id="open" type="file" accept=".json,application/json"></label></div></header>
+<div class="tools"><label>Cast serial <input id="serial" value="MD-01" maxlength="7"></label><button id="load">Fit cast</button></div>
+<p id="notice" role="status"></p>
+<div class="work"><section class="bay">
+<div class="title"><h2>Draw bed</h2><output id="moves"></output></div>
+<div id="bed" class="bed" role="img" aria-label="Draw bed with the part, two liners and the fixed core"></div>
+<div class="legend"><span class="casting-key">Cast</span><span class="core-key">Fixed core</span><span class="outlet-key">Outlet</span><span class="liner-key">Liners</span></div>
+<div class="buttons" aria-label="Move the cast"><button data-direction="L" aria-label="Move left">←</button><button data-direction="U" aria-label="Move up">↑</button><button data-direction="D" aria-label="Move down">↓</button><button data-direction="R" aria-label="Move right">→</button><button id="sign" class="primary">Sign at outlet</button></div>
+</section><section class="paper">
+<h2>Original profile</h2><div id="profile" class="profile" role="img" aria-label="Actual quarter-cell outline"></div><p id="edge-text"></p>
+<h2>Ring test</h2><label>Ring <select id="ring"></select></label><label>Keyed seat <select id="seat"><option value="0">0</option><option value="1">1</option></select></label>
+<button id="check" class="primary">Press through ring</button><p id="result" role="status"></p>
+</section></div>
+<div class="work bottom"><section class="bay"><h2>Actual movement</h2><div class="scroll"><table><thead><tr><th>Step</th><th>Move</th><th>Anchor</th><th>Contact</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+<section class="paper"><h2>Signed parts</h2><label>Receipt <select id="archive"></select></label><div class="buttons"><button id="png">Profile PNG</button><button id="csv">Movement ledger</button><button id="receipt">Receipt JSON</button></div></section></div>
+</main></body></html>
